@@ -1,0 +1,639 @@
+/* ========================================
+   01. COMMON
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #decbcf;
+  --gray: #c2c5c2;
+  --red: #960004;
+  --button: #dfd9d9;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--red);
+  font-family: "Arial Black", Arial, sans-serif;
+  font-weight: 900;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.line {
+  width: 100%;
+  height: 0.12rem;
+  background: var(--red);
+}
+
+.menu {
+  display: none;
+}
+
+/* DESKTOP GRID */
+
+.poster {
+  width: 100%;
+  min-height: 100svh;
+
+  display: grid;
+  grid-template-columns: 20.6rem minmax(0, 1fr);
+
+  grid-template-rows: minmax(100svh, auto);
+}
+
+/* GIROK TITLE */
+
+.title {
+  grid-column: 1;
+  grid-row: 1;
+
+  background: var(--gray);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.title h1 {
+  font-size: 13.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.025em;
+
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* CONTENT */
+
+.content {
+  grid-column: 2;
+  grid-row: 1;
+
+  min-width: 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+
+  padding: 3.8vh 0 2.5vh 2.3%;
+  gap: 3vh;
+}
+
+/* TOP NAVIGATION */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.top button {
+  flex: 1;
+  text-align: center;
+}
+
+/* MAIN GRID */
+
+.main {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.9fr);
+
+  grid-template-rows: minmax(0, 1fr);
+
+  gap: 5%;
+  min-width: 0;
+}
+
+/* MAIN TEXT */
+
+.maintext {
+  grid-column: 1;
+  grid-row: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-width: 0;
+}
+
+/* LAYER OF RECORDS */
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  flex: 1;
+  gap: 3rem;
+
+  padding: 8vh 0;
+  min-width: 0;
+}
+
+.headline h2 {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.headline h2:nth-child(1),
+.headline h2:nth-child(3) {
+  text-align: center;
+}
+
+.headline h2:nth-child(2) {
+  text-align: right;
+}
+
+/* INTRO */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 3.2rem;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.text h3 {
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.text p {
+  font-family: Arial, sans-serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.24;
+
+  overflow-wrap: break-word;
+}
+
+/* TYPEWRITER IMAGE */
+
+.image {
+  grid-column: 2;
+  grid-row: 1;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  min-width: 0;
+  overflow: hidden;
+}
+
+.image picture {
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ========================================
+   03. HOVER INTERACTION
+======================================== */
+
+.top button:hover,
+.text h3 button:hover {
+  color: #ffffff;
+  transform: translateY(-0.15em);
+}
+
+.top button:active,
+.text h3 button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible {
+  outline: 0.1rem solid var(--red);
+  outline-offset: 0.3rem;
+}
+
+/* ========================================
+   04. TABLET
+   768px 이하
+======================================== */
+
+@media screen and (max-width: 768px) {
+  .poster {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  /* GIROK TITLE */
+
+  .title {
+    grid-column: 1;
+    grid-row: 1;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 4.5vh 4%;
+    min-height: 26svh;
+    min-width: 0;
+  }
+
+  .title h1 {
+    font-size: min(25vw, 12rem);
+    line-height: 1;
+
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  /* CONTENT */
+
+  .content {
+    grid-column: 1;
+    grid-row: 2;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+
+    gap: 4vh;
+    padding: 3vh 0 5vh;
+  }
+
+  /* TOP NAVIGATION */
+
+  .top {
+    padding: 0 7% 0 4%;
+    gap: 1rem;
+
+    font-size: 1rem;
+  }
+
+  .top button {
+    flex: initial;
+  }
+
+  /* MAIN GRID */
+
+  .main {
+    grid-template-columns:
+      minmax(0, 35fr)
+      minmax(0, 65fr);
+
+    grid-template-rows: auto;
+
+    column-gap: 7%;
+    row-gap: 0;
+
+    padding-right: 6%;
+  }
+
+  /* MAIN TEXT */
+
+  .maintext {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-content: flex-start;
+    gap: 4vh;
+  }
+
+  /* LAYER OF RECORDS */
+
+  .headline {
+    flex: initial;
+
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    gap: 1.4rem;
+    padding: 0;
+  }
+
+  .headline h2 {
+    font-size: 2.8rem;
+    line-height: 1.05;
+  }
+
+  .headline h2:nth-child(1),
+  .headline h2:nth-child(2),
+  .headline h2:nth-child(3) {
+    text-align: left;
+  }
+
+  /* INTRO */
+
+  .body {
+    gap: 3.5vh;
+  }
+
+  .body .line {
+    width: 45%;
+  }
+
+  .text h3 {
+    display: none;
+  }
+
+  .text p {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 1.43;
+  }
+
+  /* TYPEWRITER IMAGE */
+
+  .image {
+    grid-column: 1;
+    grid-row: 1;
+
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    min-width: 0;
+    overflow: visible;
+
+    padding-top: calc(36.1rem - 70vw);
+  }
+
+  .image picture {
+    width: calc(100% + 12vw - 2.8125rem);
+    flex-shrink: 0;
+  }
+
+  .image img {
+    width: 100%;
+    height: auto;
+
+    transform: rotate(180deg);
+  }
+}
+
+/* ========================================
+   05. MOBILE
+   375px 이하
+======================================== */
+
+@media screen and (max-width: 375px) {
+  .poster {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-rows:
+      auto
+      auto
+      minmax(0, 1fr)
+      auto;
+
+    min-height: 100svh;
+  }
+
+  /* REMOVE INTERMEDIATE GRID BOXES */
+
+  .content,
+  .main,
+  .maintext {
+    display: contents;
+  }
+
+  /* HIDE DESKTOP / TABLET ELEMENTS */
+
+  .top,
+  .body {
+    display: none;
+  }
+
+  /* TYPEWRITER IMAGE */
+
+  .image {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 56%;
+
+    justify-self: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 0;
+    overflow: visible;
+  }
+
+  .image picture {
+    width: 100%;
+  }
+
+  .image img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    transform: none;
+  }
+
+  /* GIROK TITLE */
+
+  .title {
+    grid-column: 1;
+    grid-row: 2;
+
+    background: transparent;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 0;
+
+    padding: 3.5vh 0 0;
+    gap: 2vh;
+  }
+
+  .title::before {
+    content: "";
+
+    display: block;
+    width: 48%;
+    height: 0.065rem;
+
+    background: var(--red);
+  }
+
+  .title h1 {
+    font-size: min(24vw, 6rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  /* LAYER OF RECORDS */
+
+  .headline {
+    grid-column: 1;
+    grid-row: 3;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 0;
+    padding: 6vh 5%;
+  }
+
+  .headline h2 {
+    font-size: 2.75rem;
+    line-height: 1.43;
+    letter-spacing: normal;
+  }
+
+  .headline h2:nth-child(1),
+  .headline h2:nth-child(2),
+  .headline h2:nth-child(3) {
+    text-align: center;
+  }
+
+  /* BOTTOM NAVIGATION */
+
+  .menu {
+    grid-column: 1;
+    grid-row: 4;
+
+    background: var(--gray);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 3vh 0;
+  }
+
+  .menu-inner {
+    width: 48%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 2.4vh;
+  }
+
+  .menu button {
+    width: 100%;
+
+    padding: 0.65em 0.3em;
+    border: none;
+    border-radius: 0.7rem;
+
+    background: var(--button);
+    color: var(--red);
+
+    font-family: inherit;
+    font-size: 1.125rem;
+    font-weight: 900;
+    text-align: center;
+
+    box-shadow: inset 0 0.25rem 0.35rem rgba(0, 0, 0, 0.2);
+
+    overflow-wrap: anywhere;
+  }
+
+  .menu .line {
+    width: 100%;
+    height: 0.065rem;
+  }
+
+  /* MOBILE HOVER */
+
+  .menu button:hover {
+    background: var(--red);
+    color: var(--background);
+
+    transform: translateY(-0.15em);
+
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+  }
+
+  .menu button:active {
+    transform: scale(0.97);
+  }
+}
+/* DESKTOP ONLY */
+@media screen and (width > 768px) {
+  .poster {
+    background: linear-gradient(
+      to right,
+      var(--gray) 20.6rem,
+      var(--background) 20.6rem
+    );
+  }
+
+  .title {
+    height: 100svh;
+    align-self: start;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 0;
+  }
+
+  .title h1 {
+    font-size: 13.5rem;
+    flex-shrink: 0;
+  }
+}
